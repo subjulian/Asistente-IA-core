@@ -631,8 +631,8 @@ hr{
    Vistas dashboard
 ================================= */
 .vista_inicio{
-    /* display: none; */
     display: grid;
+    /* display: grid; */
 }
 /* =================================
    Vistas diagnosticos
