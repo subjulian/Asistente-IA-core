@@ -12,5 +12,20 @@ contextBridge.exposeInMainWorld('electronAPI', {
     if (validChannels.includes(channel)) {
       ipcRenderer.on(channel, (event, ...args) => callback(...args));
     }
+  },
+
+  cambiarVista: (modo) => {
+        const modosPermitidos = ['compacto', 'expandido'];
+
+        if (modosPermitidos.includes(modo)) {
+            ipcRenderer.send('cambiar-vista', modo);
+        }
+  },
+  
+  minimizarVentana: () => {
+        ipcRenderer.send('minimizar-ventana');
+  },
+  CerrarVentana: () => {
+        ipcRenderer.send('cerrar-ventana');
   }
 });

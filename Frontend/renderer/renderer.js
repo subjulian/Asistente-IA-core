@@ -4,7 +4,39 @@ const opcionesMenu = document.querySelectorAll('.opciones > div');
 const vistaOpciones= document.querySelectorAll('[class^="vista_"]');
 //Opciones Menu
 const MenuItems= document.querySelectorAll('.menu_item');
-//recuperar data vista
+// =================================
+// CAMBIO DE MODO
+// =================================
+const compacto = document.querySelector('.container');
+const expandido = document.querySelector('.container_expanded');
+
+const btnExpandir = document.querySelector('#btnExpandir');
+const btnCompacto = document.querySelector('#btnCompacto');
+const btnMinimizar = document.querySelector('#btnMinimizar');
+const btnCerrar = document.querySelector('#btnCerrar');
+
+// Cambiar de compacto a expandido
+btnExpandir.addEventListener('click', () => {
+    compacto.classList.add('oculto');
+    expandido.classList.remove('oculto');
+
+    window.electronAPI.cambiarVista('expandido');
+});
+
+// Cambiar de expandido a compacto
+btnCompacto.addEventListener('click', () => {
+    expandido.classList.add('oculto');
+    compacto.classList.remove('oculto');
+
+    window.electronAPI.cambiarVista('compacto');
+});
+
+btnMinimizar.addEventListener('click', () => {
+    window.electronAPI.minimizarVentana();
+});
+btnCerrar.addEventListener('click', () => {
+    window.electronAPI.CerrarVentana();
+});
 
 MenuItems.forEach(vista => {
     vista.addEventListener('click', () => {

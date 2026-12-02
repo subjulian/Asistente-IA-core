@@ -1,10 +1,32 @@
-const { app, BrowserWindow } = require('electron/main');
+const { app, BrowserWindow, ipcMain } = require('electron/main');
 const path = require('node:path');
+ipcMain.on('minimizar-ventana', (event) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
 
+    if (win) {
+        win.minimize();
+    }
+});
+
+ipcMain.on('cerrar-ventana', (event) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+
+    if (win) {
+        win.close();
+    }
+});
+
+ipcMain.on('cambiar-vista', (event, modo) => {
+    const win = BrowserWindow.fromWebContents(event.sender);  
+    if (!win) return;
+    if (modo === 'compacto') {
+        win.setSize(380, 520); // Ajusta ancho y alto a tu gusto
+    } else if (modo === 'expandido') {
+        win.setSize(900, 650); // Ajusta ancho y alto a tu gusto
+    }
+});
 function createWindow() {
   const win = new BrowserWindow({
-    // width: 380,
-    // height: 520,
     width:900,
     height:650,
     transparent: true,
