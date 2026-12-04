@@ -27,5 +27,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   CerrarVentana: () => {
         ipcRenderer.send('cerrar-ventana');
+  },
+  solicitarPython: (solicitud) => {
+    return ipcRenderer.invoke('solicitar-python', solicitud);
   }
 });
