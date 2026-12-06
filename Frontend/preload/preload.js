@@ -31,4 +31,5 @@ contextBridge.exposeInMainWorld('electronAPI', {
   solicitarPython: (solicitud) => {
     return ipcRenderer.invoke('solicitar-python', solicitud);
   }
+  
 });

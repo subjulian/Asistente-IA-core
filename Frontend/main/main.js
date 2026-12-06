@@ -1,9 +1,10 @@
 const { app, BrowserWindow, ipcMain } = require('electron/main');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+
 let procesoPython = null;
-
-
+let contID=0
+const solicitudesPendientes = new Map();
 
 const rutaPython = path.join(
     __dirname,
@@ -47,6 +48,27 @@ ipcMain.on('cambiar-vista', (event, modo) => {
         win.setSize(900, 650); // Ajusta ancho y alto a tu gusto
     }
 });
+
+ipcMain.handle('solicitar-python', async (event, solicitud) => {
+
+    const accionesPermitidas = ['saludo'];
+
+    if (
+        !solicitud ||
+        typeof solicitud !== 'object' ||
+        Array.isArray(solicitud) ||
+        !accionesPermitidas.includes(solicitud.accion)
+    ) {
+        throw new Error('Solicitud o acción no permitida');
+    }
+
+    const respuesta = await enviarSolicitud({
+        accion: solicitud.accion
+    });
+
+    return respuesta;
+});
+
 function iniciarPython() {
     procesoPython = spawn(rutaPython, [rutaScript], {
         stdio: ['pipe', 'pipe', 'pipe'],
@@ -76,7 +98,17 @@ function iniciarPython() {
                     const respuesta = JSON.parse(mensajeCrudo);
 
                     console.log('Respuesta procesada:', respuesta);
+                    const solicitud=solicitudesPendientes.get(respuesta.id)
+                    if(solicitud){
+                        solicitudesPendientes.delete(respuesta.id);
 
+                        if(respuesta.estado === 'error'){
+                            solicitud.reject(new Error(respuesta.resultado));
+                        }
+                        else{
+                            solicitud.resolve(respuesta);
+                        }
+                    }
                 } catch (error) {
                     console.error('Error al interpretar JSON:', error);
                 }
@@ -99,14 +131,18 @@ function iniciarPython() {
 }
 
 function enviarSolicitud(datos) {
-    if (!procesoPython) {
-        console.error('El proceso Python no está disponible');
-        return;
-    }
-
-    const mensaje = JSON.stringify(datos) + '\n';
-
-    procesoPython.stdin.write(mensaje);
+    return new Promise((resolve,reject)=>{
+        if (!procesoPython) {
+            return reject(new Error('Proceso de Python no disponible'))
+        }
+        
+        const id=++contID;
+        solicitudesPendientes.set(id,{resolve,reject});
+        const carga = {...datos, id};
+        const mensaje = JSON.stringify(carga) + '\n';
+    
+        procesoPython.stdin.write(mensaje);
+    })
 }
 
 
@@ -127,34 +163,19 @@ function createWindow() {
   });
 
     win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
+    win.webContents.openDevTools();
 }
 
-
-
 app.whenReady().then(() => {
-  iniciarPython();
-  enviarSolicitud({
-      id: '001',
-      accion: 'saludo'
-  });
-    enviarSolicitud({
-      id: '002',
-      accion: 'saludo'
-  });
-  createWindow();
+    iniciarPython();
+    createWindow();
 
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
-    }
-  });
+    app.on('activate', () => {
+        if (BrowserWindow.getAllWindows().length === 0) {
+            createWindow();
+        }
+    });
 });
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
-    app.quit();
-  }
-
-});
 
 

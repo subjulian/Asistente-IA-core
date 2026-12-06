@@ -1,9 +1,11 @@
 // Seleccionamos todas las opciones dentro del contenedor .opciones
+console.log('Renderer iniciado correctamente');
 const opcionesMenu = document.querySelectorAll('.opciones > div');
 //OPCIONES Vistas
 const vistaOpciones= document.querySelectorAll('[class^="vista_"]');
 //Opciones Menu
 const MenuItems= document.querySelectorAll('.menu_item');
+const resultadoPython = document.querySelector('#resultadoPython');
 // =================================
 // CAMBIO DE MODO
 // =================================
@@ -14,7 +16,7 @@ const btnExpandir = document.querySelector('#btnExpandir');
 const btnCompacto = document.querySelector('#btnCompacto');
 const btnMinimizar = document.querySelector('#btnMinimizar');
 const btnCerrar = document.querySelector('#btnCerrar');
-
+const btnAnalizar = document.querySelector('#btnAnalizar');
 // Cambiar de compacto a expandido
 btnExpandir.addEventListener('click', () => {
     compacto.classList.add('oculto');
@@ -36,6 +38,9 @@ btnMinimizar.addEventListener('click', () => {
 });
 btnCerrar.addEventListener('click', () => {
     window.electronAPI.CerrarVentana();
+});
+btnAnalizar.addEventListener('click', () => {
+    probarPython();
 });
 
 MenuItems.forEach(vista => {
@@ -61,3 +66,20 @@ MenuItems.forEach(vista => {
         });
     });
 });
+
+async function probarPython() {
+    try {
+        resultadoPython.textContent = 'Procesando solicitud...';
+
+        const respuesta = await window.electronAPI.solicitarPython({
+            accion: 'saludo'
+        });
+
+        resultadoPython.textContent = respuesta.resultado;
+
+    } catch (error) {
+        console.error('Error al comunicarse con Python:', error);
+        resultadoPython.textContent = 'No se pudo completar la solicitud.';
+    }
+}
+
