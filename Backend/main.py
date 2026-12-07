@@ -1,11 +1,21 @@
 
-import json
+# import json
 import sys
+import json
+import psutil 
+def diagnostico(ruta_disco: str = "C:\\") -> dict:
+    cpu=psutil.cpu_percent(interval=1.0)
+    ram=psutil.virtual_memory().percent
+    disco= psutil.disk_usage(ruta_disco).percent
+    return{
+        "cpu_porcentaje": cpu,
+        "ram_porcentaje": ram,
+        "disco_porcentaje": disco,
+    }
 
 while True:
     linea = sys.stdin.readline()
 
-    # Cierre automático si se corta el canal de entrada (EOF)
     if not linea:
         break
 
@@ -16,44 +26,33 @@ while True:
 
     try:
         datos = json.loads(linea)
+
         id_peticion = datos.get("id")
         accion = datos.get("accion")
 
         if accion == "saludo":
-            respuesta = {
-                "id": id_peticion,
-                "estado": "correcto",
-                "resultado": "Hola desde Python"
-            }
+            resultado = "Hola desde Python"
 
-        elif accion == "salir":
-            respuesta = {
-                "id": id_peticion,
-                "estado": "cerrado",
-                "resultado": "Proceso finalizado"
-            }
+        elif accion == "diagnostico":
+            resultado = diagnostico()
 
         else:
-            respuesta = {
-                "id": id_peticion,
-                "estado": "error",
-                "resultado": f"Acción desconocida: {accion}"
-            }
+            resultado = None
 
-        # Enviar una única respuesta por solicitud
-        sys.stdout.write(json.dumps(respuesta, ensure_ascii=False) + "\n")
-        sys.stdout.flush()
-
-        # Terminar después de enviar la respuesta
-        if accion == "salir":
-            break
-
-    except json.JSONDecodeError as error:
-        respuesta_error = {
-            "id": None,
-            "estado": "error",
-            "resultado": f"JSON inválido: {error.msg}"
+        respuesta = {
+            "id": id_peticion,
+            "estado": "correcto",
+            "resultado": resultado
         }
 
-        sys.stdout.write(json.dumps(respuesta_error, ensure_ascii=False) + "\n")
-        sys.stdout.flush()
+    except Exception as error:
+        respuesta = {
+            "id": datos.get("id") if "datos" in locals() else None,
+            "estado": "error",
+            "resultado": str(error)
+        }
+
+    print(json.dumps(respuesta), flush=True)
+
+        # sys.stdout.write(json.dumps(respuesta_error, ensure_ascii=False) + "\n")
+        # sys.stdout.flush()

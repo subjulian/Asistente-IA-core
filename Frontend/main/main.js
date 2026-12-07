@@ -51,7 +51,7 @@ ipcMain.on('cambiar-vista', (event, modo) => {
 
 ipcMain.handle('solicitar-python', async (event, solicitud) => {
 
-    const accionesPermitidas = ['saludo'];
+    const accionesPermitidas = ['saludo','diagnostico'];
 
     if (
         !solicitud ||

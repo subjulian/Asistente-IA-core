@@ -66,20 +66,51 @@ MenuItems.forEach(vista => {
         });
     });
 });
+function actualizarDiagnostico(resultado) {
+
+    // Porcentajes del modo compacto
+    document.querySelector('.pp_cpu').textContent =
+        `${resultado.cpu_porcentaje}%`;
+
+    document.querySelector('.pp_RAM').textContent =
+        `${resultado.ram_porcentaje}%`;
+
+    document.querySelector('.pp_Disc').textContent =
+        `${resultado.disco_porcentaje}%`;
+
+    // Barras de progreso del modo compacto
+    document.querySelector('.barra-relleno_cpu')
+        .style.setProperty('--progreso', `${resultado.cpu_porcentaje}%`);
+
+    document.querySelector('.barra-relleno_ram')
+        .style.setProperty('--progreso', `${resultado.ram_porcentaje}%`);
+
+    document.querySelector('.barra-relleno_disco')
+        .style.setProperty('--progreso', `${resultado.disco_porcentaje}%`);
+
+    // Porcentajes del panel expandido
+    document.querySelector('.por_Cpu').textContent =
+        `${resultado.cpu_porcentaje}%`;
+
+    document.querySelector('.por_ram').textContent =
+        `${resultado.ram_porcentaje}%`;
+
+    document.querySelector('.por_disco').textContent =
+        `${resultado.disco_porcentaje}%`;
+}
+
 
 async function probarPython() {
     try {
-        resultadoPython.textContent = 'Procesando solicitud...';
-
         const respuesta = await window.electronAPI.solicitarPython({
-            accion: 'saludo'
+            accion: 'diagnostico'
         });
+        actualizarDiagnostico(respuesta.resultado);
 
-        resultadoPython.textContent = respuesta.resultado;
+        console.log('Respuesta desde Python:', respuesta);
 
     } catch (error) {
         console.error('Error al comunicarse con Python:', error);
-        resultadoPython.textContent = 'No se pudo completar la solicitud.';
     }
 }
 
