@@ -2,7 +2,8 @@
 # import json
 import sys
 import json
-import psutil 
+import psutil
+import explorador 
 def diagnostico(ruta_disco: str = "C:\\") -> dict:
     cpu=psutil.cpu_percent(interval=1.0)
     ram=psutil.virtual_memory().percent
@@ -36,6 +37,8 @@ while True:
         elif accion == "diagnostico":
             resultado = diagnostico()
 
+        elif accion == "almacenamiento":
+            resultado = explorador.analizar_almacenamiento()
         else:
             resultado = None
 

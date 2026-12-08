@@ -555,6 +555,8 @@ hr{
 
     background: var(--color-background);
     border-radius: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .Panel {
@@ -872,6 +874,117 @@ hr{
     font-size: 14px;
     line-height: 1.2;
 }
+
+/* =================================
+   RESUMEN DEL ANÁLISIS
+================================= */
+
+.resumen_archivos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.dato_archivos,
+.dato_espacio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--color-background);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 14px;
+    padding: 12px;
+
+}
+
+.dato_archivos p,
+.dato_espacio p {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.dato_archivos span,
+.dato_espacio span {
+    color: var(--color-text);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+/* =================================
+   BOTÓN DE ANÁLISIS
+================================= */
+
+.btn_almacenamiento {
+    width: 100%;
+    padding: 10px;
+
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--color-accent);
+
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-bottom: 15px;
+}
+
+.btn_almacenamiento:hover {
+    background: rgba(37, 99, 235, 0.25);
+}
+
+/* =================================
+   OPCIONES DE ANÁLISIS
+================================= */
+
+.temporales,
+.antiguos,
+.grandes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px;
+    margin-bottom: 8px;
+
+    background: var(--color-background);
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.temporales:hover,
+.antiguos:hover,
+.grandes:hover {
+    background: rgba(56, 189, 248, 0.10);
+}
+
+.temporales svg,
+.antiguos svg,
+.grandes svg {
+    color: var(--color-accent);
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.temporal,
+.arc_antiguos,
+.carpetas {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+.grandes {
+    margin-bottom: 0;
+}
+
+
 
 /* =================================
    Vista historial

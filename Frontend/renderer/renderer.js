@@ -6,6 +6,8 @@ const vistaOpciones= document.querySelectorAll('[class^="vista_"]');
 //Opciones Menu
 const MenuItems= document.querySelectorAll('.menu_item');
 const resultadoPython = document.querySelector('#resultadoPython');
+const totalArchivos = document.querySelector('#totalArchivos');
+const espacioAnalizado = document.querySelector('#espacioAnalizado');
 // =================================
 // CAMBIO DE MODO
 // =================================
@@ -17,6 +19,7 @@ const btnCompacto = document.querySelector('#btnCompacto');
 const btnMinimizar = document.querySelector('#btnMinimizar');
 const btnCerrar = document.querySelector('#btnCerrar');
 const btnAnalizar = document.querySelector('#btnAnalizar');
+const btnAlmacenamiento=document.querySelector("#btnAnalizarAlmacenamiento");
 // Cambiar de compacto a expandido
 btnExpandir.addEventListener('click', () => {
     compacto.classList.add('oculto');
@@ -41,6 +44,9 @@ btnCerrar.addEventListener('click', () => {
 });
 btnAnalizar.addEventListener('click', () => {
     probarPython();
+});
+btnAlmacenamiento.addEventListener('click', () => {
+    analizarAlmacenamiento();
 });
 
 MenuItems.forEach(vista => {
@@ -99,6 +105,24 @@ function actualizarDiagnostico(resultado) {
         `${resultado.disco_porcentaje}%`;
 }
 
+async function analizarAlmacenamiento() {
+    try {
+        const respuesta = await window.electronAPI.solicitarPython({
+            accion: 'almacenamiento'
+        });
+
+        console.log('Resultado del almacenamiento:', respuesta);
+        if (respuesta.estado !== 'correcto') {
+            throw new Error(respuesta.resultado);
+        }
+        const resultado = respuesta.resultado;
+        totalArchivos.textContent = resultado.total_archivos;
+        espacioAnalizado.textContent = `${resultado.espacio_mb} MB`;
+
+    } catch (error) {
+        console.error('Error al analizar almacenamiento:', error);
+    }
+}
 
 async function probarPython() {
     try {
