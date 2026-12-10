@@ -8,6 +8,7 @@ const MenuItems= document.querySelectorAll('.menu_item');
 const resultadoPython = document.querySelector('#resultadoPython');
 const totalArchivos = document.querySelector('#totalArchivos');
 const espacioAnalizado = document.querySelector('#espacioAnalizado');
+// const listaArchivos=document.querySelector('#listaArchivos')
 // =================================
 // CAMBIO DE MODO
 // =================================
@@ -72,6 +73,57 @@ MenuItems.forEach(vista => {
         });
     });
 });
+
+function mostrarArchivos(archivos) {
+    const lista = document.querySelector('#listaArchivos');
+    lista.innerHTML='';
+    archivos.sort((a, b) => b.Espacio - a.Espacio);
+    archivos.forEach(archivo => {
+        const fila=document.createElement("div");
+        fila.classList.add('tarjeta_archivo')
+        const encabezado = document.createElement("div");
+        encabezado.classList.add("encabezado_archivo");
+        const detalles = document.createElement("div");
+        detalles.classList.add("detalles_archivo");
+        const separador = document.createElement("hr");
+        const texto=document.createElement("p");
+        texto.textContent=archivo.Nombre;
+        // Aquí vas a crear el elemento HTML
+        const extension=document.createElement("span");
+        extension.textContent=archivo.Extension;
+
+        const carpeta=document.createElement("p");
+        carpeta.textContent=archivo.Ruta;
+        carpeta.classList.add("carpeta_color");
+        
+        const espacio=document.createElement("p");
+        espacio.textContent = `${(archivo.Espacio / 1024).toFixed(2)} KB`;
+        if(archivo.Espacio/(1024*1024)>=1){
+            espacio.textContent=`${(archivo.Espacio/(1024*1024)).toFixed(2)}MB`;
+        }
+        espacio.classList.add("espacio_color");
+        // Elementos del encabezado
+        encabezado.appendChild(texto);
+        encabezado.appendChild(extension);
+
+        // Elementos de los detalles
+        detalles.appendChild(carpeta);
+        detalles.appendChild(espacio);
+
+        // Contenedores dentro de la tarjeta
+        fila.appendChild(encabezado);
+        fila.appendChild(separador);
+        fila.appendChild(detalles);
+
+        // Tarjeta dentro de la lista
+        lista.appendChild(fila);
+
+    });
+    
+
+}
+
+
 function actualizarDiagnostico(resultado) {
 
     // Porcentajes del modo compacto
@@ -118,6 +170,7 @@ async function analizarAlmacenamiento() {
         const resultado = respuesta.resultado;
         totalArchivos.textContent = resultado.total_archivos;
         espacioAnalizado.textContent = `${resultado.espacio_mb} MB`;
+        mostrarArchivos(resultado.archivos);
 
     } catch (error) {
         console.error('Error al analizar almacenamiento:', error);

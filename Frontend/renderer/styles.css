@@ -874,6 +874,69 @@ hr{
     font-size: 14px;
     line-height: 1.2;
 }
+.tarjeta_archivo {
+    background: var(--color-surface);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.tarjeta_archivo span {
+    color: var(--color-accent);
+}
+
+.tarjeta_archivo hr {
+    border: none;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    margin: 8px 0;
+    margin-bottom: 15px;
+}
+
+.encabezado_archivo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.encabezado_archivo span {
+    background-color: var(--color-background); 
+    border-radius: 20px;
+    padding: 4px 8px;
+}
+
+.encabezado_archivo p {
+    color: var(--color-text);
+    font-size: 16px;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.detalles_archivo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.carpeta_color{
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    margin-bottom: 15px;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.espacio_color{
+    color: var(--color-accent);
+    font-weight: bold;
+}
 
 /* =================================
    RESUMEN DEL ANÁLISIS

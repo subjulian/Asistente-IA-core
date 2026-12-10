@@ -150,10 +150,10 @@ function createWindow() {
   const win = new BrowserWindow({
     width:900,
     height:650,
-    transparent: true,
-    frame:false,
-    alwaysOnTop:true,
-    resizable:false,
+    // transparent: true,
+    // frame:false,
+    // alwaysOnTop:true,
+    // resizable:false,
     backgroundColor:'#00000000',
     webPreferences: {
       preload: path.join(__dirname, '..', 'preload', 'preload.js'),
