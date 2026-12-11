@@ -938,6 +938,65 @@ hr{
     font-weight: bold;
 }
 
+#buscarArchivos {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    outline: none;
+    margin: 15px 0;
+    transition: border-color 0.2s ease;
+}
+
+#buscarArchivos::placeholder {
+    color: var(--color-text-secondary);
+}
+
+#buscarArchivos:focus {
+    border-color: var(--color-accent);
+}
+
+
+.filtros_tamaño {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 15px;
+}
+
+.filtros_tamaño button {
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.filtros_tamaño button.filtro_activo {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+
+.filtros_tamaño button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+.archivo_seleccionado {
+    border: 1px solid var(--color-accent);
+    background-color: rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.15);
+}
+
+
 /* =================================
    RESUMEN DEL ANÁLISIS
 ================================= */
@@ -1259,7 +1318,118 @@ hr{
     display: none !important;
 }
 
+/* CONTENEDOR PRINCIPAL */
+.explorador_contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 15px;
+    align-items: start;
+    width: 100%;
+}
 
+/* LISTA DE ARCHIVOS */
+.contenedor_lista {
+    min-width: 0;
+}
+
+/* PANEL LATERAL */
+.panel_detalles {
+    background: var(--color-surface);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px;
+    padding: 18px;
+    min-height: 300px;
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+}
+
+/* ESTADO VACÍO */
+.detalles_vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding-top: 35px;
+}
+
+.icono_archivo,
+.detalles_icono {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--color-accent);
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.detalles_vacio h3 {
+    color: var(--color-text);
+    font-size: 15px;
+    margin: 0;
+}
+
+.detalles_vacio p {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* CONTENIDO DEL ARCHIVO */
+.detalles_contenido {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.detalles_contenido h3 {
+    color: var(--color-text);
+    font-size: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.etiqueta_extension {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--color-accent);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* INFORMACIÓN */
+.detalles_informacion {
+    width: 100%;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.detalle_item {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    padding-bottom: 10px;
+    min-width: 0;
+}
+
+.detalle_item span {
+    color: var(--color-text-secondary);
+    font-size: 11px;
+}
+
+.detalle_item p {
+    color: var(--color-text);
+    font-size: 12px;
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
 
 
 

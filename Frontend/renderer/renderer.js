@@ -7,20 +7,46 @@ const vistaOpciones= document.querySelectorAll('[class^="vista_"]');
 const MenuItems= document.querySelectorAll('.menu_item');
 const resultadoPython = document.querySelector('#resultadoPython');
 const totalArchivos = document.querySelector('#totalArchivos');
+const detallesVacio = document.querySelector('.detalles_vacio');
+const detallesContenido = document.querySelector('#detallesContenido');
+const detalleNombre = document.querySelector('#detalleNombre');
+const detalleExtension = document.querySelector('#detalleExtension');
+const detalleEspacio = document.querySelector('#detalleEspacio');
+const detalleTipo = document.querySelector('#detalleTipo');
+const detalleRuta = document.querySelector('#detalleRuta');
 const espacioAnalizado = document.querySelector('#espacioAnalizado');
+const filtroTodos = document.querySelector('#filtroTodos');
+const filtro1MB = document.querySelector('#filtro1MB');
+const filtro10MB = document.querySelector('#filtro10MB');
+const filtro100MB = document.querySelector('#filtro100MB');
 // const listaArchivos=document.querySelector('#listaArchivos')
 // =================================
 // CAMBIO DE MODO
 // =================================
 const compacto = document.querySelector('.container');
 const expandido = document.querySelector('.container_expanded');
-
+let archivosAlmacenamiento = null;
+let archivoSeleccionado = null;
 const btnExpandir = document.querySelector('#btnExpandir');
 const btnCompacto = document.querySelector('#btnCompacto');
 const btnMinimizar = document.querySelector('#btnMinimizar');
 const btnCerrar = document.querySelector('#btnCerrar');
 const btnAnalizar = document.querySelector('#btnAnalizar');
 const btnAlmacenamiento=document.querySelector("#btnAnalizarAlmacenamiento");
+const buscarArchivos = document.querySelector('#buscarArchivos');
+const botonesFiltro = document.querySelectorAll('.filtros_tamaño button');
+
+function seleccionarFiltro(valor, boton) {
+    filtroActual = valor;
+
+    botonesFiltro.forEach(item => {
+        item.classList.remove('filtro_activo');
+    });
+
+    boton.classList.add('filtro_activo');
+
+    aplicarFiltros();
+}
 // Cambiar de compacto a expandido
 btnExpandir.addEventListener('click', () => {
     compacto.classList.add('oculto');
@@ -49,6 +75,26 @@ btnAnalizar.addEventListener('click', () => {
 btnAlmacenamiento.addEventListener('click', () => {
     analizarAlmacenamiento();
 });
+buscarArchivos.addEventListener('input', () => {
+    aplicarFiltros();
+});
+
+filtroTodos.addEventListener('click', () => {
+    seleccionarFiltro(0, filtroTodos);
+});
+
+filtro1MB.addEventListener('click', () => {
+    seleccionarFiltro(1, filtro1MB);
+});
+
+filtro10MB.addEventListener('click', () => {
+    seleccionarFiltro(10, filtro10MB);
+});
+
+filtro100MB.addEventListener('click', () => {
+    seleccionarFiltro(100, filtro100MB);
+});
+
 
 MenuItems.forEach(vista => {
     vista.addEventListener('click', () => {
@@ -80,7 +126,26 @@ function mostrarArchivos(archivos) {
     archivos.sort((a, b) => b.Espacio - a.Espacio);
     archivos.forEach(archivo => {
         const fila=document.createElement("div");
-        fila.classList.add('tarjeta_archivo')
+        fila.classList.add('tarjeta_archivo');
+        if (archivoSeleccionado !== null &&
+            archivo.Nombre === archivoSeleccionado.Nombre) {
+            fila.classList.add('archivo_seleccionado');
+        }
+        fila.addEventListener('click', () => {
+            const archivo_seleccionado = document.querySelectorAll('.tarjeta_archivo');
+            archivo_seleccionado.forEach(archivos_seleccionado => {
+                archivos_seleccionado.classList.remove('archivo_seleccionado');
+            });
+            archivoSeleccionado = archivo;
+            fila.classList.add('archivo_seleccionado');
+            detallesVacio.style.display = 'none';
+            detallesContenido.style.display = 'flex';
+            detalleNombre.textContent = archivo.Nombre;
+            detalleExtension.textContent = archivo.Extension;
+            detalleEspacio.textContent = `${(archivo.Espacio / 1024).toFixed(2)} KB`;
+            detalleTipo.textContent = archivo.Extension;
+            detalleRuta.textContent = archivo.Ruta;
+        });
         const encabezado = document.createElement("div");
         encabezado.classList.add("encabezado_archivo");
         const detalles = document.createElement("div");
@@ -102,6 +167,7 @@ function mostrarArchivos(archivos) {
             espacio.textContent=`${(archivo.Espacio/(1024*1024)).toFixed(2)}MB`;
         }
         espacio.classList.add("espacio_color");
+
         // Elementos del encabezado
         encabezado.appendChild(texto);
         encabezado.appendChild(extension);
@@ -119,10 +185,48 @@ function mostrarArchivos(archivos) {
         lista.appendChild(fila);
 
     });
-    
-
 }
 
+function aplicarFiltros() {
+    let resultados = archivosAlmacenamiento;
+
+    if (filtroActual === 1) {
+        resultados = resultados.filter(archivo => {
+            const espacioMB = archivo.Espacio / (1024 * 1024);
+            return espacioMB >= 1 && espacioMB < 10;
+        });
+    }
+
+    if (filtroActual === 10) {
+        resultados = resultados.filter(archivo => {
+            const espacioMB = archivo.Espacio / (1024 * 1024);
+            return espacioMB >= 10 && espacioMB < 100;
+        });
+    }
+
+    if (filtroActual === 100) {
+        resultados = resultados.filter(archivo => {
+            const espacioMB = archivo.Espacio / (1024 * 1024);
+            return espacioMB >= 100;
+        });
+    }
+
+    resultados = resultados.filter(archivo =>
+        archivo.Nombre.toLowerCase().includes(buscarArchivos.value.toLowerCase()) ||
+        archivo.Extension.toLowerCase().includes(buscarArchivos.value.toLowerCase())
+    );
+
+    
+    const visible = archivoSeleccionado !== null && resultados.some(archivo => {
+            return archivo.Nombre === archivoSeleccionado.Nombre
+        });
+    if (archivoSeleccionado !== null && !visible) {
+        archivoSeleccionado = null;
+        detallesContenido.style.display = 'none';
+        detallesVacio.style.display = 'flex';
+    }
+    mostrarArchivos(resultados);
+}
 
 function actualizarDiagnostico(resultado) {
 
@@ -170,6 +274,7 @@ async function analizarAlmacenamiento() {
         const resultado = respuesta.resultado;
         totalArchivos.textContent = resultado.total_archivos;
         espacioAnalizado.textContent = `${resultado.espacio_mb} MB`;
+        archivosAlmacenamiento = resultado.archivos;
         mostrarArchivos(resultado.archivos);
 
     } catch (error) {

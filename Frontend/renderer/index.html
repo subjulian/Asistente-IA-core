@@ -367,11 +367,32 @@
                                     <p>Archivos encontrados</p>
                                     <span id="totalArchivos">0</span>
                                 </div>
-
                                 <div class="dato_espacio">
                                     <p>Espacio analizado</p>
                                     <span id="espacioAnalizado">0 MB</span>
                                 </div>
+                            </div>
+                            <input
+                                    type="text"
+                                    id="buscarArchivos"
+                                    placeholder="Buscar por nombre o extensión..."
+                                >
+                            <div class="filtros_tamaño">
+                                <button id="filtroTodos" class="filtro_activo">
+                                    Todos
+                                </button>
+
+                                <button id="filtro1MB">
+                                    +1 MB
+                                </button>
+
+                                <button id="filtro10MB">
+                                    +10 MB
+                                </button>
+
+                                <button id="filtro100MB">
+                                    +100 MB
+                                </button>
                             </div>
                             <div class="temporales">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -400,9 +421,67 @@
                                 </svg>
                                 <span class="carpetas">Carpetas con mayor tamaño</span>
                             </div>
-                            <div class="lista_archivos" id="listaArchivos">
-                            </div>                          
+                            <div class="explorador_contenido">
 
+                                <!-- Lista de archivos -->
+                                <div class="contenedor_lista">
+                                    <div id="listaArchivos">
+                                        <!-- Las tarjetas se generan desde JavaScript -->
+                                    </div>
+                                </div>
+
+                                <!-- Panel lateral de detalles -->
+                                <aside class="panel_detalles" id="panelDetalles">
+
+                                    <div class="detalles_vacio">
+                                        <div class="icono_archivo">
+                                            <i class="fa-regular fa-file-lines"></i>
+                                        </div>
+
+                                        <h3>Detalles del archivo</h3>
+
+                                        <p>
+                                            Selecciona un archivo para consultar
+                                            su información.
+                                        </p>
+                                    </div>
+
+                                    <div class="detalles_contenido" id="detallesContenido">
+
+                                        <div class="detalles_icono">
+                                            <i class="fa-regular fa-file-lines"></i>
+                                        </div>
+
+                                        <h3 id="detalleNombre">Nombre del archivo</h3>
+
+                                        <span class="etiqueta_extension" id="detalleExtension">
+                                            .log
+                                        </span>
+
+                                        <div class="detalles_informacion">
+
+                                            <div class="detalle_item">
+                                                <span>Tamaño</span>
+                                                <p id="detalleEspacio">0 KB</p>
+                                            </div>
+
+                                            <div class="detalle_item">
+                                                <span>Extensión</span>
+                                                <p id="detalleTipo">.log</p>
+                                            </div>
+
+                                            <div class="detalle_item">
+                                                <span>Ubicación</span>
+                                                <p id="detalleRuta">Ruta del archivo</p>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </aside>
+
+                            </div>                        
                         </div>
                     </div>
                 </section>
