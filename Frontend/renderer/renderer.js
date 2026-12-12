@@ -160,6 +160,19 @@ function mostrarArchivos(archivos) {
         const carpeta=document.createElement("p");
         carpeta.textContent=archivo.Ruta;
         carpeta.classList.add("carpeta_color");
+
+        const contenedorEstados = document.createElement("div");
+        contenedorEstados.classList.add("contenedor_estados");
+
+        const clasificacion=document.createElement("p");
+        clasificacion.textContent=archivo.Clasificacion;
+        clasificacion.classList.add("badge_clasificacion");
+        clasificacion.dataset.nivel = archivo.Clasificacion;
+
+        const prioridad=document.createElement("p");
+        prioridad.textContent=archivo.Prioridad;
+        prioridad.classList.add("badge_prioridad");
+        prioridad.dataset.nivel = archivo.Prioridad;
         
         const espacio=document.createElement("p");
         espacio.textContent = `${(archivo.Espacio / 1024).toFixed(2)} KB`;
@@ -180,7 +193,10 @@ function mostrarArchivos(archivos) {
         fila.appendChild(encabezado);
         fila.appendChild(separador);
         fila.appendChild(detalles);
-
+        fila.appendChild(contenedorEstados);
+        //contenedor
+        contenedorEstados.appendChild(clasificacion);
+        contenedorEstados.appendChild(prioridad);
         // Tarjeta dentro de la lista
         lista.appendChild(fila);
 

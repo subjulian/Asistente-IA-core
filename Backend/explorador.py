@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import datetime
 def analizar_almacenamiento():
     carpetas = [
         Path(r"C:\Windows\Temp"),
@@ -9,6 +10,7 @@ def analizar_almacenamiento():
     archivos_encontrados=[]
     total_archivos=0
     espacio_total=0
+    fecha_actual=datetime.now()
 
     try:
         for carpeta in carpetas:
@@ -17,23 +19,37 @@ def analizar_almacenamiento():
                         try:
                             if elemento.is_file() and elemento.suffix.lower() in extensiones:
                                 stats=elemento.stat()
+                                conversion=round(stats.st_size/(1024**2),2)
+                                fecha_modificacion=datetime.fromtimestamp(stats.st_mtime)
+                                diferencia=fecha_actual-fecha_modificacion
+                                if(diferencia.days<7):
+                                    clasificacion="Reciente"
+                                    prioridad="Baja"
+                                elif(diferencia.days>=7 and diferencia.days<=30):
+                                    clasificacion="Revisar"
+                                    if(conversion<10):
+                                        prioridad="Baja"
+                                    else:
+                                        prioridad="Media"
+                                else:
+                                    clasificacion="Antiguo"
+                                    if(conversion<10):
+                                        prioridad="Media"
+                                    elif(conversion>=10):
+                                        prioridad="Alta"
                                 archivos={
                                     "Nombre":elemento.name,
                                     "Extension":elemento.suffix,
                                     "Ruta":str(elemento.relative_to(carpeta)),
-                                    "Espacio":stats.st_size
+                                    "Espacio":stats.st_size,
+                                    "Fecha_modificacion":str(fecha_modificacion.date()),
+                                    "Antiguedad_dias":int(diferencia.days),
+                                    "Clasificacion":clasificacion,
+                                    "Prioridad":prioridad
                                 }
                                 archivos_encontrados.append(archivos)
                                 espacio_total+=stats.st_size
                                 total_archivos+=1
-                            # elif elemento.is_dir():
-                            #     stats=elemento.stat()
-                            #     print(
-                            #         f"Carpeta: {elemento.name}\n"
-                            #         f"Tipo: Directorio\n"
-                            #         f"ruta: {elemento.relative_to(carpeta)}\n"
-                            #         f"{'-' * 30}"
-                            #     )
                         except PermissionError:
                             print(f"el archivo {elemento.name} no se puede recorrer")
                         except OSError as e:
@@ -56,16 +72,6 @@ def analizar_almacenamiento():
 if __name__ == "__main__":
     resultado = analizar_almacenamiento()
 
-    print("Total archivos:", resultado["total_archivos"])
-    print("Espacio en bytes:", resultado["espacio_bytes"])
-    print("Espacio en KB:", resultado["espacio_kb"])
-    print("Espacio en MB:", resultado["espacio_mb"])
 
 
 
-
-
-# print(f"Total archivos ({len(archivos_encontrados)}):\n" + "\n".join(str(a) for a in archivos_encontrados))
-# print(f"total espacio: {espacio_total} Bytes" )
-# print(f"total espacio: {total_KB} KB")
-# print(f"total espacio: {total_MB} MB")
