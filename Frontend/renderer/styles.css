@@ -921,6 +921,7 @@ hr{
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    color: var(--color-text);
 }
 
 
@@ -1500,6 +1501,127 @@ hr{
     border-color: rgba(239, 68, 68, 0.25);
 }
 
+/* Contenedor de filtros por prioridad */
+.filtros_prioridad {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+/* Botones de prioridad */
+.filtros_prioridad button {
+    background: rgba(30, 41, 59, 0.7);
+    color: var(--color-text-secondary);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Efecto al pasar el cursor */
+.filtros_prioridad button:hover {
+    background: rgba(37, 99, 235, 0.15);
+    border-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+/* Botón seleccionado */
+.filtros_prioridad button.filtro_activo {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+}
 
 
 
+/* =================================
+   RESUMEN DE SELECCIÓN
+================================= */
+
+.resumen_seleccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+    padding: 16px 20px;
+    margin: 15px 0;
+
+    background: var(--color-background);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+}
+
+.resumen_info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.resumen_icono {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: rgba(37, 99, 235, 0.15);
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.espacio_icono {
+    background: rgba(56, 189, 248, 0.12);
+}
+
+.resumen_texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.resumen_texto span {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.resumen_texto strong {
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.resumen_divisor {
+    width: 1px;
+    height: 38px;
+    background: rgba(148, 163, 184, 0.2);
+}
+
+.btn_limpiar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 13px;
+    flex-shrink: 0;
+    background: rgba(239, 68, 68, 0.10);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 9px;
+    color: var(--color-error);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn_limpiar:hover {
+    background: rgba(239, 68, 68, 0.20);
+}

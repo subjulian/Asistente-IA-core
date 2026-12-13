@@ -27,6 +27,9 @@ const compacto = document.querySelector('.container');
 const expandido = document.querySelector('.container_expanded');
 let archivosAlmacenamiento = null;
 let archivoSeleccionado = null;
+let prioridadActual = 'Todas';
+let archivosSeleccionados = new Set();
+let filtroActual = 0;
 const btnExpandir = document.querySelector('#btnExpandir');
 const btnCompacto = document.querySelector('#btnCompacto');
 const btnMinimizar = document.querySelector('#btnMinimizar');
@@ -35,6 +38,16 @@ const btnAnalizar = document.querySelector('#btnAnalizar');
 const btnAlmacenamiento=document.querySelector("#btnAnalizarAlmacenamiento");
 const buscarArchivos = document.querySelector('#buscarArchivos');
 const botonesFiltro = document.querySelectorAll('.filtros_tamaño button');
+const btnPrioridadTodas=document.querySelector('#prioridadTodas');
+const btnPrioridadBaja=document.querySelector('#prioridadBaja');
+const btnPrioridadMedia=document.querySelector('#prioridadMedia');
+const btnPrioridadAlta=document.querySelector('#prioridadAlta');
+const botonesPrioridad = document.querySelectorAll('.filtros_prioridad button');
+const cantidadSeleccionados = document.querySelector('#cantidadSeleccionados');
+const espacioSeleccionado = document.querySelector('#espacioSeleccionado');
+const limpiarSeleccion = document.querySelector('#limpiarSeleccion');
+
+
 
 function seleccionarFiltro(valor, boton) {
     filtroActual = valor;
@@ -47,6 +60,19 @@ function seleccionarFiltro(valor, boton) {
 
     aplicarFiltros();
 }
+
+function seleccionarPrioridad(valor,boton){
+    prioridadActual=valor;
+    botonesPrioridad.forEach(item => {
+        item.classList.remove('filtro_activo');
+    });
+
+    boton.classList.add('filtro_activo');
+
+    aplicarFiltros();
+}
+
+
 // Cambiar de compacto a expandido
 btnExpandir.addEventListener('click', () => {
     compacto.classList.add('oculto');
@@ -95,6 +121,27 @@ filtro100MB.addEventListener('click', () => {
     seleccionarFiltro(100, filtro100MB);
 });
 
+//Filtros por prioridad
+btnPrioridadTodas.addEventListener('click', () => {
+    seleccionarPrioridad('Todas', btnPrioridadTodas);
+});
+
+btnPrioridadBaja.addEventListener('click', () => {
+    seleccionarPrioridad('Baja', btnPrioridadBaja);
+});
+
+btnPrioridadMedia.addEventListener('click', () => {
+    seleccionarPrioridad('Media', btnPrioridadMedia);
+});
+
+btnPrioridadAlta.addEventListener('click', () => {
+    seleccionarPrioridad('Alta', btnPrioridadAlta);
+});
+
+limpiarSeleccion.addEventListener('click',limpiarArchivosSeleccionados);
+
+
+
 
 MenuItems.forEach(vista => {
     vista.addEventListener('click', () => {
@@ -132,12 +179,23 @@ function mostrarArchivos(archivos) {
             fila.classList.add('archivo_seleccionado');
         }
         fila.addEventListener('click', () => {
-            const archivo_seleccionado = document.querySelectorAll('.tarjeta_archivo');
-            archivo_seleccionado.forEach(archivos_seleccionado => {
-                archivos_seleccionado.classList.remove('archivo_seleccionado');
-            });
+            if (archivosSeleccionados.has(archivo)) {
+                archivosSeleccionados.delete(archivo);
+                fila.classList.remove('archivo_seleccionado');
+            } else {
+                archivosSeleccionados.add(archivo);
+                fila.classList.add('archivo_seleccionado');
+            }
+            const cantidad = archivosSeleccionados.size;
+
+            const totalByte = [...archivosSeleccionados].reduce((acumulador, archivo) => {
+                return acumulador + archivo.Espacio;
+            }, 0);
+
+            const totalMB = (totalByte / (1024 * 1024)).toFixed(2);
+            cantidadSeleccionados.textContent = cantidad;
+            espacioSeleccionado.textContent = `${totalMB} MB`;
             archivoSeleccionado = archivo;
-            fila.classList.add('archivo_seleccionado');
             detallesVacio.style.display = 'none';
             detallesContenido.style.display = 'flex';
             detalleNombre.textContent = archivo.Nombre;
@@ -179,7 +237,10 @@ function mostrarArchivos(archivos) {
         if(archivo.Espacio/(1024*1024)>=1){
             espacio.textContent=`${(archivo.Espacio/(1024*1024)).toFixed(2)}MB`;
         }
-        espacio.classList.add("espacio_color");
+        // espacio.classList.add("espacio_color");
+        // if (archivosSeleccionados.has(archivo)) {
+        //     fila.classList.add('archivo_seleccionado');
+        // }
 
         // Elementos del encabezado
         encabezado.appendChild(texto);
@@ -203,9 +264,21 @@ function mostrarArchivos(archivos) {
     });
 }
 
+function limpiarArchivosSeleccionados(){
+    // 1. Vaciar el Set por completo
+    const tarjetasSeleccionadas = document.querySelectorAll('.archivo_seleccionado');
+    tarjetasSeleccionadas.forEach(archivo => {
+        archivo.classList.remove('archivo_seleccionado');
+    });
+    archivosSeleccionados.clear()
+    cantidadSeleccionados.textContent=archivosSeleccionados.size;
+    espacioSeleccionado.textContent='0 MB'
+
+}
+
 function aplicarFiltros() {
     let resultados = archivosAlmacenamiento;
-
+    if (archivosAlmacenamiento === null) return;
     if (filtroActual === 1) {
         resultados = resultados.filter(archivo => {
             const espacioMB = archivo.Espacio / (1024 * 1024);
@@ -227,9 +300,18 @@ function aplicarFiltros() {
         });
     }
 
+    if(prioridadActual!=='Todas'){
+        resultados = resultados.filter(archivo => {
+            return archivo.Prioridad===prioridadActual;
+        });
+    }
+
+
+
     resultados = resultados.filter(archivo =>
         archivo.Nombre.toLowerCase().includes(buscarArchivos.value.toLowerCase()) ||
-        archivo.Extension.toLowerCase().includes(buscarArchivos.value.toLowerCase())
+        archivo.Extension.toLowerCase().includes(buscarArchivos.value.toLowerCase())||
+        archivo.Prioridad.toLowerCase().includes(buscarArchivos.value.toLowerCase())
     );
 
     

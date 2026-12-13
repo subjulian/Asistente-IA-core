@@ -394,6 +394,41 @@
                                     +100 MB
                                 </button>
                             </div>
+                            <div class="filtros_prioridad">
+                                <button id="prioridadTodas" class="filtro_activo">Todas</button>
+                                <button id="prioridadBaja">Baja</button>
+                                <button id="prioridadMedia">Media</button>
+                                <button id="prioridadAlta">Alta</button>
+                            </div>
+
+                            <!-- Resumen de selección -->
+                            <div class="resumen_seleccion">
+                                <div class="resumen_info">
+                                    <div class="resumen_icono">
+                                        <span>📁</span>
+                                    </div>
+                                    <div class="resumen_texto">
+                                        <span>Archivos seleccionados</span>
+                                        <strong id="cantidadSeleccionados">0</strong>
+                                    </div>
+                                </div>
+
+                                <div class="resumen_divisor"></div>
+
+                                <div class="resumen_info">
+                                    <div class="resumen_icono espacio_icono">
+                                        <span>💾</span>
+                                    </div>
+                                    <div class="resumen_texto">
+                                        <span>Espacio seleccionado</span>
+                                        <strong id="espacioSeleccionado">0 MB</strong>
+                                    </div>
+                                </div>
+                                <button id="limpiarSeleccion" type="button" class="btn_limpiar">
+                                    <span>✕</span>
+                                    Limpiar
+                                </button>
+                            </div>
                             <div class="temporales">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M16 22h2a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/>
