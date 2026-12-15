@@ -30,6 +30,7 @@ let archivoSeleccionado = null;
 let prioridadActual = 'Todas';
 let archivosSeleccionados = new Set();
 let filtroActual = 0;
+let archivosVisibles = [];
 const btnExpandir = document.querySelector('#btnExpandir');
 const btnCompacto = document.querySelector('#btnCompacto');
 const btnMinimizar = document.querySelector('#btnMinimizar');
@@ -46,7 +47,8 @@ const botonesPrioridad = document.querySelectorAll('.filtros_prioridad button');
 const cantidadSeleccionados = document.querySelector('#cantidadSeleccionados');
 const espacioSeleccionado = document.querySelector('#espacioSeleccionado');
 const limpiarSeleccion = document.querySelector('#limpiarSeleccion');
-
+const btnseleccionarTodos=document.querySelector('#seleccionarTodos');
+const btnDesmarcarTodos = document.querySelector('#btnDesmarcarTodos');
 
 
 function seleccionarFiltro(valor, boton) {
@@ -174,8 +176,7 @@ function mostrarArchivos(archivos) {
     archivos.forEach(archivo => {
         const fila=document.createElement("div");
         fila.classList.add('tarjeta_archivo');
-        if (archivoSeleccionado !== null &&
-            archivo.Nombre === archivoSeleccionado.Nombre) {
+        if (archivosSeleccionados.has(archivo)) {
             fila.classList.add('archivo_seleccionado');
         }
         fila.addEventListener('click', () => {
@@ -237,11 +238,6 @@ function mostrarArchivos(archivos) {
         if(archivo.Espacio/(1024*1024)>=1){
             espacio.textContent=`${(archivo.Espacio/(1024*1024)).toFixed(2)}MB`;
         }
-        // espacio.classList.add("espacio_color");
-        // if (archivosSeleccionados.has(archivo)) {
-        //     fila.classList.add('archivo_seleccionado');
-        // }
-
         // Elementos del encabezado
         encabezado.appendChild(texto);
         encabezado.appendChild(extension);
@@ -323,8 +319,27 @@ function aplicarFiltros() {
         detallesContenido.style.display = 'none';
         detallesVacio.style.display = 'flex';
     }
-    mostrarArchivos(resultados);
+    archivosVisibles = resultados;
+    mostrarArchivos(archivosVisibles);
 }
+
+btnseleccionarTodos.addEventListener('click', () => {
+
+    archivosVisibles.forEach(archivo => {
+        archivosSeleccionados.add(archivo);
+    });
+    mostrarArchivos(archivosVisibles);
+    const cantidad = archivosSeleccionados.size;
+
+    const totalByte = [...archivosSeleccionados].reduce((acumulador, archivo) => {
+        return acumulador + archivo.Espacio;
+    }, 0);
+    const totalMB = (totalByte / (1024 * 1024)).toFixed(2);
+    cantidadSeleccionados.textContent = cantidad;
+    espacioSeleccionado.textContent = `${totalMB} MB`;
+
+});
+
 
 function actualizarDiagnostico(resultado) {
 
@@ -374,6 +389,7 @@ async function analizarAlmacenamiento() {
         espacioAnalizado.textContent = `${resultado.espacio_mb} MB`;
         archivosAlmacenamiento = resultado.archivos;
         mostrarArchivos(resultado.archivos);
+        aplicarFiltros();
 
     } catch (error) {
         console.error('Error al analizar almacenamiento:', error);

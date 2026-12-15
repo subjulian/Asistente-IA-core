@@ -1543,11 +1543,12 @@ hr{
 ================================= */
 
 .resumen_seleccion {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    justify-content: space-around;
     gap: 15px;
-    padding: 16px 20px;
+
+    padding: 18px;
     margin: 15px 0;
 
     background: var(--color-background);
@@ -1559,7 +1560,6 @@ hr{
     display: flex;
     align-items: center;
     gap: 12px;
-    flex: 1;
     min-width: 0;
 }
 
@@ -1590,6 +1590,7 @@ hr{
 .resumen_texto span {
     color: var(--color-text-secondary);
     font-size: 12px;
+    line-height: 1.4;
 }
 
 .resumen_texto strong {
@@ -1602,6 +1603,7 @@ hr{
     width: 1px;
     height: 38px;
     background: rgba(148, 163, 184, 0.2);
+    display: none;
 }
 
 .btn_limpiar {
@@ -1624,4 +1626,54 @@ hr{
 
 .btn_limpiar:hover {
     background: rgba(239, 68, 68, 0.20);
+}
+/* =================================
+   BOTÓN SELECCIONAR TODOS
+================================= */
+
+.btnSeleccionarTodos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 10px 15px;
+    flex-shrink: 0;
+
+    background: rgba(37, 99, 235, 0.15);
+    border: 1px solid rgba(37, 99, 235, 0.45);
+    border-radius: 9px;
+
+    color: var(--color-accent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.btnSeleccionarTodos:hover {
+    background: rgba(37, 99, 235, 0.30);
+    border-color: var(--color-primary);
+    color: var(--color-text);
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.20);
+    transform: translateY(-1px);
+}
+
+.btnSeleccionarTodos:active {
+    transform: scale(0.97);
+}
+
+.btnSeleccionarTodos:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.btn_limpiar,
+.btnSeleccionarTodos {
+    width: 100%;
+    min-height: 40px;
+    white-space: nowrap;
 }
