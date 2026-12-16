@@ -184,8 +184,10 @@ function mostrarArchivos(archivos) {
                 archivosSeleccionados.delete(archivo);
                 fila.classList.remove('archivo_seleccionado');
             } else {
-                archivosSeleccionados.add(archivo);
-                fila.classList.add('archivo_seleccionado');
+                if(archivo.Origen==="Temporal"){
+                    archivosSeleccionados.add(archivo);
+                    fila.classList.add('archivo_seleccionado');
+                }
             }
             const cantidad = archivosSeleccionados.size;
 
@@ -238,6 +240,10 @@ function mostrarArchivos(archivos) {
         if(archivo.Espacio/(1024*1024)>=1){
             espacio.textContent=`${(archivo.Espacio/(1024*1024)).toFixed(2)}MB`;
         }
+        const origen = document.createElement("p");
+        origen.classList.add("badge_origen")
+        origen.textContent = archivo.Origen;
+        origen.dataset.origen = archivo.Origen;
         // Elementos del encabezado
         encabezado.appendChild(texto);
         encabezado.appendChild(extension);
@@ -254,6 +260,7 @@ function mostrarArchivos(archivos) {
         //contenedor
         contenedorEstados.appendChild(clasificacion);
         contenedorEstados.appendChild(prioridad);
+        contenedorEstados.appendChild(origen);
         // Tarjeta dentro de la lista
         lista.appendChild(fila);
 
@@ -326,7 +333,9 @@ function aplicarFiltros() {
 btnseleccionarTodos.addEventListener('click', () => {
 
     archivosVisibles.forEach(archivo => {
-        archivosSeleccionados.add(archivo);
+        if(archivo.Origen=="Temporal"){
+            archivosSeleccionados.add(archivo);
+        }
     });
     mostrarArchivos(archivosVisibles);
     const cantidad = archivosSeleccionados.size;

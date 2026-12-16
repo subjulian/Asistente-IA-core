@@ -1501,6 +1501,35 @@ hr{
     border-color: rgba(239, 68, 68, 0.25);
 }
 
+/* Etiqueta de origen del archivo */
+.badge_origen {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    width: fit-content;
+    letter-spacing: 0.3px;
+}
+
+/* Archivos temporales */
+.badge_origen[data-origen="Temporal"] {
+    color: var(--color-accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+/* Archivos Prefetch */
+.badge_origen[data-origen="Prefetch"] {
+    color: var(--color-warning);
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+
+
 /* Contenedor de filtros por prioridad */
 .filtros_prioridad {
     display: flex;
