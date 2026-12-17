@@ -87,55 +87,131 @@ def analizar_almacenamiento():
         "espacio_mb":total_MB,
         "archivos": archivos_encontrados
     }
+
 def limpiar_archivos(archivos_seleccionados):
     carpetas_autorizadas = [
         Path(r"C:\SEMANA 1 Y 2 - Fortalecer python").resolve()
-        # Path(r"C:\Windows\Temp").resolve(),
-        # Path(r"C:\Users\subju\AppData\Local\Temp").resolve()
     ]
-    archivos_almacenados=analizar_almacenamiento()
-    archivos_recuperados=archivos_almacenados["archivos"]
+
+    resultados = {
+        "eliminados": 0,
+        "fallidos": 0,
+        "detalles": []
+    }
+
+    archivos_almacenados = analizar_almacenamiento()
+    archivos_recuperados = archivos_almacenados["archivos"]
+
     for carpeta in carpetas_autorizadas:
         if carpeta.exists():
             print("Carpeta existe")
         else:
             print("Carpeta no existe")
+
     for archivo in archivos_seleccionados:
         ruta_autorizada = False
         ruta_original = Path(archivo["Ruta_absoluta"])
+
         if ruta_original.is_symlink():
-            print("No se permite eliminar enlaces simbólicos")
+            resultados["fallidos"] += 1
+            detalle = {
+                "nombre": archivo["Nombre"],
+                "estado": "Es un enlace simbolico"
+            }
+            resultados["detalles"].append(detalle)
             continue
 
         if not ruta_original.exists():
-            print("El archivo ya no existe")
+            resultados["fallidos"] += 1
+            detalle = {
+                "nombre": archivo["Nombre"],
+                "estado": "No existe"
+            }
+            resultados["detalles"].append(detalle)
             continue
 
         if not ruta_original.is_file():
-            print("La ruta no corresponde a un archivo")
+            resultados["fallidos"] += 1
+            detalle = {
+                "nombre": archivo["Nombre"],
+                "estado": "No es un archivo"
+            }
+            resultados["detalles"].append(detalle)
             continue
+
         ruta_seleccionada = ruta_original.resolve()
+
         for carpeta in carpetas_autorizadas:
             if ruta_seleccionada.is_relative_to(carpeta):
                 ruta_autorizada = True
                 break
 
-        if ruta_autorizada:
-            for archivo_recuperado in archivos_recuperados:
-                ruta_recuperada = Path(
-                    archivo_recuperado["Ruta_absoluta"]
-                ).resolve()
+        if not ruta_autorizada:
+            resultados["fallidos"] += 1
+            detalle = {
+                "nombre": archivo["Nombre"],
+                "estado": "No autorizado"
+            }
+            resultados["detalles"].append(detalle)
+            continue
 
-                if ruta_recuperada == ruta_seleccionada:
-                    if archivo_recuperado["Origen"] == "Temporal":
-                        try:
-                            ruta_seleccionada.unlink()
-                            print("Archivo eliminado correctamente")
-                            break
-                        except PermissionError:
-                            print("Windows no permite eliminar el archivo por falta de permisos.")
-                        except OSError:
-                            print("ocurre otro error del sistema, por ejemplo, si el archivo está en uso.")
+        archivo_validado = False
+
+        for archivo_recuperado in archivos_recuperados:
+            ruta_recuperada = Path(
+                archivo_recuperado["Ruta_absoluta"]
+            ).resolve()
+
+            if ruta_recuperada == ruta_seleccionada:
+                archivo_validado = True
+
+                if archivo_recuperado["Origen"] != "Temporal":
+                    resultados["fallidos"] += 1
+                    detalle = {
+                        "nombre": archivo_recuperado["Nombre"],
+                        "estado": "Origen no permitido"
+                    }
+                    resultados["detalles"].append(detalle)
+                    break
+
+                try:
+                    ruta_seleccionada.unlink()
+
+                    resultados["eliminados"] += 1
+
+                    detalle = {
+                        "nombre": archivo_recuperado["Nombre"],
+                        "estado": "Eliminado"
+                    }
+                    resultados["detalles"].append(detalle)
+                    break
+
+                except PermissionError:
+                    resultados["fallidos"] += 1
+                    detalle = {
+                        "nombre": archivo_recuperado["Nombre"],
+                        "estado": "Sin permisos"
+                    }
+                    resultados["detalles"].append(detalle)
+
+                except OSError as error:
+                    resultados["fallidos"] += 1
+                    detalle = {
+                        "nombre": archivo_recuperado["Nombre"],
+                        "estado": f"Error del sistema: {error}"
+                    }
+                    resultados["detalles"].append(detalle)
+
+        if not archivo_validado:
+            resultados["fallidos"] += 1
+            detalle = {
+                "nombre": archivo["Nombre"],
+                "estado": "No aparece en el analisis actualizado"
+            }
+            resultados["detalles"].append(detalle)
+
+    return resultados
+
 
 if __name__ == "__main__":
     resultado = analizar_almacenamiento()
@@ -154,7 +230,8 @@ if __name__ == "__main__":
         print(archivo["Ruta_absoluta"])
 
     if archivos:
-        limpiar_archivos(archivos)
+        resultado_limpieza = limpiar_archivos(archivos)
+        print(resultado_limpieza)
     else:
         print("No se encontraron archivos.")
 
