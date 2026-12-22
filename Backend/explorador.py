@@ -2,10 +2,9 @@ from pathlib import Path
 from datetime import datetime
 def analizar_almacenamiento():
     carpetas = [
-        Path(r"C:\SEMANA 1 Y 2 - Fortalecer python")
-        # Path(r"C:\Windows\Temp"),
-        # Path(r"C:\Users\subju\AppData\Local\Temp"),
-        # Path(r"C:\Windows\prefetch"),
+        Path(r"C:\Windows\Temp"),
+        Path(r"C:\Users\subju\AppData\Local\Temp"),
+        Path(r"C:\Windows\prefetch"),
     ]
     extensiones={".log", ".txt", ".tmp", ".dat", ".pf", ".db"}
     archivos_encontrados=[]
@@ -22,12 +21,7 @@ def analizar_almacenamiento():
             elif nombre_carpeta == "prefetch":
                 origen = "Prefetch"
             else:
-                origen = "Temporal"  # Solo para la carpeta de pruebas
-            # nombre_carpeta = carpeta.name.lower()
-            # if nombre_carpeta == "temp":
-            #     origen = "Temporal"
-            # elif nombre_carpeta == "prefetch":
-            #     origen = "Prefetch"
+                continue 
             if not carpeta.exists():
                 continue
             if carpeta.exists():
@@ -88,9 +82,12 @@ def analizar_almacenamiento():
         "archivos": archivos_encontrados
     }
 
+
+
 def limpiar_archivos(archivos_seleccionados):
     carpetas_autorizadas = [
-        Path(r"C:\SEMANA 1 Y 2 - Fortalecer python").resolve()
+        Path(r"C:\Windows\Temp"),
+        Path(r"C:\Users\subju\AppData\Local\Temp")
     ]
 
     resultados = {
@@ -102,12 +99,6 @@ def limpiar_archivos(archivos_seleccionados):
     archivos_almacenados = analizar_almacenamiento()
     archivos_recuperados = archivos_almacenados["archivos"]
 
-    for carpeta in carpetas_autorizadas:
-        if carpeta.exists():
-            print("Carpeta existe")
-        else:
-            print("Carpeta no existe")
-
     for archivo in archivos_seleccionados:
         ruta_autorizada = False
         ruta_original = Path(archivo["Ruta_absoluta"])
@@ -116,6 +107,7 @@ def limpiar_archivos(archivos_seleccionados):
             resultados["fallidos"] += 1
             detalle = {
                 "nombre": archivo["Nombre"],
+                "ruta_absoluta": str(ruta_original),
                 "estado": "Es un enlace simbolico"
             }
             resultados["detalles"].append(detalle)
@@ -125,6 +117,7 @@ def limpiar_archivos(archivos_seleccionados):
             resultados["fallidos"] += 1
             detalle = {
                 "nombre": archivo["Nombre"],
+                "ruta_absoluta": str(ruta_original),
                 "estado": "No existe"
             }
             resultados["detalles"].append(detalle)
@@ -134,6 +127,7 @@ def limpiar_archivos(archivos_seleccionados):
             resultados["fallidos"] += 1
             detalle = {
                 "nombre": archivo["Nombre"],
+                "ruta_absoluta": str(ruta_original),
                 "estado": "No es un archivo"
             }
             resultados["detalles"].append(detalle)
@@ -142,7 +136,9 @@ def limpiar_archivos(archivos_seleccionados):
         ruta_seleccionada = ruta_original.resolve()
 
         for carpeta in carpetas_autorizadas:
-            if ruta_seleccionada.is_relative_to(carpeta):
+            carpeta_resuelta = carpeta.resolve()
+
+            if ruta_seleccionada.is_relative_to(carpeta_resuelta):
                 ruta_autorizada = True
                 break
 
@@ -150,6 +146,7 @@ def limpiar_archivos(archivos_seleccionados):
             resultados["fallidos"] += 1
             detalle = {
                 "nombre": archivo["Nombre"],
+                "ruta_absoluta": str(ruta_original),
                 "estado": "No autorizado"
             }
             resultados["detalles"].append(detalle)
@@ -160,27 +157,51 @@ def limpiar_archivos(archivos_seleccionados):
         for archivo_recuperado in archivos_recuperados:
             ruta_recuperada = Path(
                 archivo_recuperado["Ruta_absoluta"]
-            ).resolve()
+            )
 
-            if ruta_recuperada == ruta_seleccionada:
+            if ruta_recuperada.resolve() == ruta_seleccionada:
                 archivo_validado = True
 
                 if archivo_recuperado["Origen"] != "Temporal":
                     resultados["fallidos"] += 1
                     detalle = {
                         "nombre": archivo_recuperado["Nombre"],
+                        "ruta_absoluta": str(ruta_recuperada),
                         "estado": "Origen no permitido"
                     }
                     resultados["detalles"].append(detalle)
                     break
 
+                if ruta_recuperada.is_symlink():
+                    resultados["fallidos"] += 1
+                    detalle = {
+                        "nombre": archivo_recuperado["Nombre"],
+                        "ruta_absoluta": str(ruta_recuperada),
+                        "estado": "Es un enlace simbolico"
+                    }
+                    resultados["detalles"].append(detalle)
+                    break
+
+                ruta_segura = ruta_recuperada.resolve()
+
+                if not ruta_segura.exists() or not ruta_segura.is_file():
+                    resultados["fallidos"] += 1
+                    detalle = {
+                        "nombre": archivo_recuperado["Nombre"],
+                        "ruta_absoluta": str(ruta_recuperada),
+                        "estado": "Archivo no disponible"
+                    }
+                    resultados["detalles"].append(detalle)
+                    break
+
                 try:
-                    ruta_seleccionada.unlink()
+                    ruta_segura.unlink()
 
                     resultados["eliminados"] += 1
 
                     detalle = {
                         "nombre": archivo_recuperado["Nombre"],
+                        "ruta_absoluta": str(ruta_recuperada),
                         "estado": "Eliminado"
                     }
                     resultados["detalles"].append(detalle)
@@ -190,6 +211,7 @@ def limpiar_archivos(archivos_seleccionados):
                     resultados["fallidos"] += 1
                     detalle = {
                         "nombre": archivo_recuperado["Nombre"],
+                        "ruta_absoluta": str(ruta_recuperada),
                         "estado": "Sin permisos"
                     }
                     resultados["detalles"].append(detalle)
@@ -198,6 +220,7 @@ def limpiar_archivos(archivos_seleccionados):
                     resultados["fallidos"] += 1
                     detalle = {
                         "nombre": archivo_recuperado["Nombre"],
+                        "ruta_absoluta": str(ruta_recuperada),
                         "estado": f"Error del sistema: {error}"
                     }
                     resultados["detalles"].append(detalle)
@@ -206,34 +229,36 @@ def limpiar_archivos(archivos_seleccionados):
             resultados["fallidos"] += 1
             detalle = {
                 "nombre": archivo["Nombre"],
+                "ruta_absoluta": str(ruta_original),
                 "estado": "No aparece en el analisis actualizado"
             }
             resultados["detalles"].append(detalle)
 
     return resultados
 
-
 if __name__ == "__main__":
     resultado = analizar_almacenamiento()
+    print(resultado)
+    # resultado = analizar_almacenamiento()
 
-    archivos_encontrados = resultado["archivos"]
+    # archivos_encontrados = resultado["archivos"]
 
-    archivos = [
-        archivo
-        for archivo in archivos_encontrados
-        if archivo["Extension"].lower() == ".txt" or archivo["Extension"].lower() == ".log"
-    ]
+    # archivos = [
+    #     archivo
+    #     for archivo in archivos_encontrados
+    #     if archivo["Extension"].lower() == ".txt" or archivo["Extension"].lower() == ".log"
+    # ]
 
-    print(f"Archivos encontrados: {len(archivos)}")
+    # print(f"Archivos encontrados: {len(archivos)}")
 
-    for archivo in archivos:
-        print(archivo["Ruta_absoluta"])
+    # for archivo in archivos:
+    #     print(archivo["Ruta_absoluta"])
 
-    if archivos:
-        resultado_limpieza = limpiar_archivos(archivos)
-        print(resultado_limpieza)
-    else:
-        print("No se encontraron archivos.")
+    # if archivos:
+    #     resultado_limpieza = limpiar_archivos(archivos)
+    #     print(resultado_limpieza)
+    # else:
+    #     print("No se encontraron archivos.")
 
 
 

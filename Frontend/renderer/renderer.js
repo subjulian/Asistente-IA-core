@@ -7,6 +7,11 @@ const vistaOpciones= document.querySelectorAll('[class^="vista_"]');
 const MenuItems= document.querySelectorAll('.menu_item');
 const resultadoPython = document.querySelector('#resultadoPython');
 const totalArchivos = document.querySelector('#totalArchivos');
+// Elementos del reporte de limpieza
+const reporteLimpieza = document.querySelector('#reporteLimpieza');
+const totalEliminados = document.querySelector('#totalEliminados');
+const totalFallidos = document.querySelector('#totalFallidos');
+const listaResultadosLimpieza = document.querySelector('#listaResultadosLimpieza');
 const detallesVacio = document.querySelector('.detalles_vacio');
 const detallesContenido = document.querySelector('#detallesContenido');
 const detalleNombre = document.querySelector('#detalleNombre');
@@ -49,6 +54,8 @@ const espacioSeleccionado = document.querySelector('#espacioSeleccionado');
 const limpiarSeleccion = document.querySelector('#limpiarSeleccion');
 const btnseleccionarTodos=document.querySelector('#seleccionarTodos');
 const btnDesmarcarTodos = document.querySelector('#btnDesmarcarTodos');
+const btnLimpiarArchivos = document.querySelector('#btnLimpiarArchivos');
+
 
 
 function seleccionarFiltro(valor, boton) {
@@ -102,6 +109,8 @@ btnAnalizar.addEventListener('click', () => {
 });
 btnAlmacenamiento.addEventListener('click', () => {
     analizarAlmacenamiento();
+    reporteLimpieza.hidden=true
+    listaResultadosLimpieza.innerHTML=''
 });
 buscarArchivos.addEventListener('input', () => {
     aplicarFiltros();
@@ -139,7 +148,7 @@ btnPrioridadMedia.addEventListener('click', () => {
 btnPrioridadAlta.addEventListener('click', () => {
     seleccionarPrioridad('Alta', btnPrioridadAlta);
 });
-
+btnLimpiarArchivos.addEventListener('click', limpiarArchivos);
 limpiarSeleccion.addEventListener('click',limpiarArchivosSeleccionados);
 
 
@@ -404,6 +413,112 @@ async function analizarAlmacenamiento() {
         console.error('Error al analizar almacenamiento:', error);
     }
 }
+
+async function limpiarArchivos(){
+    if(archivosSeleccionados.size==0){
+        console.log('No hay archivos seleccionados')
+        return
+    }
+        // Confirmación para limpieza de varios archivos
+    if(archivosSeleccionados.size > 1){
+
+        const confirmar = confirm(
+            `¿Deseas eliminar los ${archivosSeleccionados.size} archivos seleccionados?`
+        );
+
+        if(!confirmar){
+            return;
+        }
+    }
+    const archivos=[...archivosSeleccionados]
+    try{
+        const respuesta=await window.electronAPI.solicitarPython({
+            accion:'limpiar',
+            archivos:archivos,
+        })
+        console.log('Respuesta completa de Python:', respuesta);
+        console.log('Estado:', respuesta.estado);
+        console.log('Resultado:', respuesta.resultado);
+        console.log('Detalles:', respuesta.resultado.detalles);
+        if (respuesta.estado !== 'correcto') {
+            throw new Error(respuesta.resultado);
+        }
+        mostrarReporteLimpieza(respuesta.resultado);
+        const archivosEliminados = respuesta.resultado.detalles.filter(
+            (detalle) => detalle.estado === 'Eliminado'
+        );
+        const archivosFallidos = respuesta.resultado.detalles.filter(
+            (detalle) => detalle.estado !== 'Eliminado'
+        );
+        const rutasEliminadas = archivosEliminados.map(
+            (detalle) => detalle.ruta_absoluta
+        );
+        const eliminadosSet = new Set(rutasEliminadas);
+        if (
+            archivoSeleccionado &&
+            eliminadosSet.has(archivoSeleccionado.Ruta_absoluta)
+        ) {
+            archivoSeleccionado = null;
+            detallesContenido.style.display = 'none';
+            detallesVacio.style.display = 'flex';
+        }
+        const archivosActualizados = archivosAlmacenamiento.filter(
+            (archivo) => !eliminadosSet.has(archivo.Ruta_absoluta)
+        );
+        limpiarArchivosSeleccionados()
+        archivosAlmacenamiento=archivosActualizados;
+        // Actualizar cantidad de archivos
+        totalArchivos.textContent = archivosAlmacenamiento.length;
+
+        // Recalcular espacio ocupado
+        const espacioTotal = archivosAlmacenamiento.reduce(
+            (total, archivo) => total + archivo.Espacio,
+            0
+        );
+
+        // Mostrar espacio en MB
+        espacioAnalizado.textContent =
+            `${(espacioTotal / (1024 * 1024)).toFixed(2)} MB`;
+        aplicarFiltros()
+        console.log('Archivos eliminados:', respuesta.resultado.eliminados);
+        console.log('Archivos fallidos:', respuesta.resultado.fallidos);
+    }
+    catch(error){
+        console.error('Error al limpiar archivos:', error);
+    }
+}
+
+
+function mostrarReporteLimpieza(resultado) {
+
+    // Mostrar el contenedor
+    reporteLimpieza.hidden = false;
+
+    // Actualizar cantidades
+    totalEliminados.textContent = resultado.eliminados;
+    totalFallidos.textContent = resultado.fallidos;
+
+    // Limpiar resultados 
+    listaResultadosLimpieza.innerHTML = '';
+
+    // Recorrer los detalles recibidos de Python
+    resultado.detalles.forEach(detalle => {
+
+        const elemento = document.createElement('div');
+        elemento.classList.add('resultado_archivo');
+
+        const nombre = document.createElement('strong');
+        nombre.textContent = detalle.nombre;
+
+        const estado = document.createElement('span');
+        estado.textContent = detalle.estado;
+
+        elemento.append(nombre, estado);
+
+        listaResultadosLimpieza.appendChild(elemento);
+    });
+}
+
 
 async function probarPython() {
     try {

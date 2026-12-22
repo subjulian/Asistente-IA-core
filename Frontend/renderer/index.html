@@ -432,7 +432,53 @@
                                     <span>✕</span>
                                     Limpiar
                                 </button>
+                                <button id="btnLimpiarArchivos" type="button">
+                                    Eliminar seleccionados
+                                </button>
                             </div>
+
+                            <!-- REPORTE DE LIMPIEZA -->
+                            <section class="reporte_limpieza" id="reporteLimpieza" hidden>
+
+                                <div class="encabezado_reporte">
+                                    <div>
+                                        <h2>Resultado de limpieza</h2>
+                                        <p>Resumen de las operaciones realizadas</p>
+                                    </div>
+                                </div>
+
+                                <!-- Resumen de resultados -->
+                                <div class="estadisticas_limpieza">
+
+                                    <div class="estadistica eliminados">
+                                        <span>Archivos eliminados</span>
+                                        <strong id="totalEliminados">0</strong>
+                                    </div>
+
+                                    <div class="estadistica fallidos">
+                                        <span>Archivos fallidos</span>
+                                        <strong id="totalFallidos">0</strong>
+                                    </div>
+
+                                </div>
+
+                                <!-- Detalles individuales -->
+                                <div class="detalles_reporte">
+
+                                    <h3>Detalles de la operación</h3>
+
+                                    <div id="listaResultadosLimpieza"
+                                        aria-live="polite">
+
+                                        <!-- Los resultados se generan desde JavaScript -->
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+                            <!-- FIN REPORTE DE LIMPIEZA -->
+
                             <div class="temporales">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M16 22h2a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/>

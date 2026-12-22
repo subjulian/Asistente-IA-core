@@ -39,6 +39,9 @@ while True:
 
         elif accion == "almacenamiento":
             resultado = explorador.analizar_almacenamiento()
+        elif accion=="limpiar":
+            archivos=datos.get("archivos",[])
+            resultado= explorador.limpiar_archivos(archivos)
         else:
             resultado = None
 
