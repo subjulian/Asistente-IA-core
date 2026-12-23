@@ -450,6 +450,15 @@ async function limpiarArchivos(){
         const archivosFallidos = respuesta.resultado.detalles.filter(
             (detalle) => detalle.estado !== 'Eliminado'
         );
+        archivosSeleccionados.clear()
+        archivosFallidos.forEach(detalle => {
+            const archivo=archivosAlmacenamiento.find(
+                archivo=>archivo.Ruta_absoluta=== detalle.ruta_absoluta
+            )
+            if(archivo){
+                archivosSeleccionados.add(archivo);
+            }
+        });
         const rutasEliminadas = archivosEliminados.map(
             (detalle) => detalle.ruta_absoluta
         );
@@ -462,14 +471,21 @@ async function limpiarArchivos(){
             detallesContenido.style.display = 'none';
             detallesVacio.style.display = 'flex';
         }
+
         const archivosActualizados = archivosAlmacenamiento.filter(
             (archivo) => !eliminadosSet.has(archivo.Ruta_absoluta)
         );
-        limpiarArchivosSeleccionados()
-        archivosAlmacenamiento=archivosActualizados;
-        // Actualizar cantidad de archivos
-        totalArchivos.textContent = archivosAlmacenamiento.length;
+        const totalBytesSeleccionados = [...archivosSeleccionados].reduce(
+            (total, archivo) => total + archivo.Espacio,
+            0
+        );
+        cantidadSeleccionados.textContent = archivosSeleccionados.size;
+        espacioSeleccionado.textContent =
+            `${(totalBytesSeleccionados / (1024 * 1024)).toFixed(2)} MB`;
 
+        // Actualizar los contadores del almacenamiento
+        totalArchivos.textContent = archivosAlmacenamiento.length;
+        archivosAlmacenamiento=archivosActualizados;
         // Recalcular espacio ocupado
         const espacioTotal = archivosAlmacenamiento.reduce(
             (total, archivo) => total + archivo.Espacio,
