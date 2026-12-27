@@ -1,5 +1,6 @@
 from pathlib import Path
 from datetime import datetime
+from historial import guardar_historial
 def analizar_almacenamiento():
     carpetas = [
         Path(r"C:\Windows\Temp"),
@@ -233,7 +234,12 @@ def limpiar_archivos(archivos_seleccionados):
                 "estado": "No aparece en el analisis actualizado"
             }
             resultados["detalles"].append(detalle)
-
+    resultado={
+        "eliminados":resultados["eliminados"],
+        "fallidos":resultados["fallidos"],
+        "detalles":resultados["detalles"]
+    }
+    guardar_historial(resultado)
     return resultados
 
 if __name__ == "__main__":
