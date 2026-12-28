@@ -3,7 +3,8 @@
 import sys
 import json
 import psutil
-import explorador 
+import explorador
+import historial
 def diagnostico(ruta_disco: str = "C:\\") -> dict:
     cpu=psutil.cpu_percent(interval=1.0)
     ram=psutil.virtual_memory().percent
@@ -42,6 +43,8 @@ while True:
         elif accion=="limpiar":
             archivos=datos.get("archivos",[])
             resultado= explorador.limpiar_archivos(archivos)
+        elif accion=="leer_historial":
+            resultado=historial.leer_historial()
         else:
             resultado = None
 

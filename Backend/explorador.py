@@ -245,26 +245,6 @@ def limpiar_archivos(archivos_seleccionados):
 if __name__ == "__main__":
     resultado = analizar_almacenamiento()
     print(resultado)
-    # resultado = analizar_almacenamiento()
-
-    # archivos_encontrados = resultado["archivos"]
-
-    # archivos = [
-    #     archivo
-    #     for archivo in archivos_encontrados
-    #     if archivo["Extension"].lower() == ".txt" or archivo["Extension"].lower() == ".log"
-    # ]
-
-    # print(f"Archivos encontrados: {len(archivos)}")
-
-    # for archivo in archivos:
-    #     print(archivo["Ruta_absoluta"])
-
-    # if archivos:
-    #     resultado_limpieza = limpiar_archivos(archivos)
-    #     print(resultado_limpieza)
-    # else:
-    #     print("No se encontraron archivos.")
 
 
 

@@ -534,6 +534,18 @@ function mostrarReporteLimpieza(resultado) {
         listaResultadosLimpieza.appendChild(elemento);
     });
 }
+async function cargarHistorial() {
+    try {
+        const respuesta = await window.electronAPI.solicitarPython({
+            accion: 'leer_historial'
+        });
+
+        console.log('Historial recibido:', respuesta.resultado);
+
+    } catch (error) {
+        console.error('Error al cargar el historial:', error);
+    }
+}
 
 
 async function probarPython() {
