@@ -167,6 +167,9 @@ MenuItems.forEach(vista => {
 
         // Mostrar la vista seleccionada
         vistaSeleccionada.style.display = "grid";
+        if (vistas === 'historial') {
+            cargarHistorial();
+        }
     });
     opcionesMenu.forEach(opcion => {
         opcion.addEventListener('click', () => {
@@ -534,18 +537,85 @@ function mostrarReporteLimpieza(resultado) {
         listaResultadosLimpieza.appendChild(elemento);
     });
 }
+
 async function cargarHistorial() {
     try {
         const respuesta = await window.electronAPI.solicitarPython({
             accion: 'leer_historial'
         });
 
-        console.log('Historial recibido:', respuesta.resultado);
+        const historial = respuesta.resultado.ejecuciones;
+        const listaHistorial = document.querySelector('#listaHistorial');
+
+        listaHistorial.textContent = '';
+
+        if (historial.length === 0) {
+            const mensaje = document.createElement('p');
+            mensaje.textContent = 'Todavía no hay registros';
+            listaHistorial.appendChild(mensaje);
+            return;
+        }
+
+        historial.forEach(registro => {
+            const tarjeta = document.createElement('div');
+            tarjeta.classList.add('registro_historial');
+
+            const tipo = document.createElement('p');
+            tipo.textContent = `Actividad: ${registro.tipo}`;
+            tipo.classList.add('historial_tipo');
+
+            const fecha = document.createElement('p');
+            fecha.textContent = `Fecha: ${registro.fecha}`;
+
+            tarjeta.append(tipo, fecha);
+
+            // Compatibilidad con registros antiguos y nuevos
+            const resultado = registro.resultado ?? registro;
+            console.log('Registro completo:', registro);
+            console.log('Resultado obtenido:', resultado);
+
+            if (registro.tipo === 'limpieza') {
+                const eliminados = document.createElement('p');
+                eliminados.textContent =
+                    `Archivos eliminados: ${resultado.eliminados}`;
+
+                const fallidos = document.createElement('p');
+                fallidos.textContent =
+                    `Archivos fallidos: ${resultado.fallidos}`;
+
+                tarjeta.append(eliminados, fallidos);
+
+            } else if (registro.tipo === 'diagnostico') {
+                const cpu = document.createElement('p');
+                cpu.textContent =
+                    `CPU: ${resultado.cpu_porcentaje}%`;
+
+                const ram = document.createElement('p');
+                ram.textContent =
+                    `RAM: ${resultado.ram_porcentaje}%`;
+
+                const disco = document.createElement('p');
+                disco.textContent =
+                    `Disco: ${resultado.disco_porcentaje}%`;
+
+                tarjeta.append(cpu, ram, disco);
+
+            } else if (registro.tipo === 'almacenamiento') {
+                const total = document.createElement('p');
+                total.textContent =
+                    `Archivos encontrados: ${resultado.total_archivos}`;
+
+                tarjeta.appendChild(total);
+            }
+
+            listaHistorial.appendChild(tarjeta);
+        });
 
     } catch (error) {
         console.error('Error al cargar el historial:', error);
     }
 }
+
 
 
 async function probarPython() {

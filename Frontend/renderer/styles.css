@@ -1173,6 +1173,24 @@ hr{
         background-color: var(--color-background);
         font-weight: 500;
     }
+    .registro_historial {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    }
+
+    .registro_historial p{
+        margin: 6px 0;
+        color: var(--color-text);
+        font-size: 13px;
+    }
+    .registro_historial .historial_tipo {
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 600;
+}
 
     /* =================================
    Vista Ajustes

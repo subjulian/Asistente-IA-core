@@ -37,12 +37,15 @@ while True:
 
         elif accion == "diagnostico":
             resultado = diagnostico()
+            historial.guardar_historial(resultado,"diagnostico")
 
         elif accion == "almacenamiento":
             resultado = explorador.analizar_almacenamiento()
+            historial.guardar_historial(resultado,"almacenamiento")
         elif accion=="limpiar":
             archivos=datos.get("archivos",[])
             resultado= explorador.limpiar_archivos(archivos)
+            historial.guardar_historial(resultado, "limpieza")
         elif accion=="leer_historial":
             resultado=historial.leer_historial()
         else:

@@ -239,7 +239,6 @@ def limpiar_archivos(archivos_seleccionados):
         "fallidos":resultados["fallidos"],
         "detalles":resultados["detalles"]
     }
-    guardar_historial(resultado)
     return resultados
 
 if __name__ == "__main__":

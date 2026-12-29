@@ -1,0 +1,808 @@
+{
+    "ejecuciones": [
+        {
+            "fecha": "2026-12-29 11:03:01",
+            "tipo": "almacenamiento",
+            "resultado": {
+                "total_archivos": 46,
+                "espacio_bytes": 43458012,
+                "espacio_kb": 42439.46,
+                "espacio_mb": 41.44,
+                "archivos": [
+                    {
+                        "Nombre": "ASUSUF-FX505DT-20261227-2011.log",
+                        "Extension": ".log",
+                        "Ruta": "ASUSUF-FX505DT-20261227-2011.log",
+                        "Ruta_absoluta": "C:\\Windows\\Temp\\ASUSUF-FX505DT-20261227-2011.log",
+                        "Espacio": 535956,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "04a1562b-feb2-48ec-9d1a-f6e7fbe0888b.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "04a1562b-feb2-48ec-9d1a-f6e7fbe0888b.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\04a1562b-feb2-48ec-9d1a-f6e7fbe0888b.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "0b185e50-99d2-404f-8913-2d6f85845567.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "0b185e50-99d2-404f-8913-2d6f85845567.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\0b185e50-99d2-404f-8913-2d6f85845567.tmp",
+                        "Espacio": 1193481,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "0d6dd59e-a6dd-44d9-b4e0-0db4b4786488.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "0d6dd59e-a6dd-44d9-b4e0-0db4b4786488.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\0d6dd59e-a6dd-44d9-b4e0-0db4b4786488.tmp",
+                        "Espacio": 7760,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "1ds_telemetry_public_v2.db",
+                        "Extension": ".db",
+                        "Ruta": "1ds_telemetry_public_v2.db",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\1ds_telemetry_public_v2.db",
+                        "Espacio": 24576,
+                        "Fecha_modificacion": "2026-12-28",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "23754e67-f9e6-46f0-ac6e-01dd0998d083.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "23754e67-f9e6-46f0-ac6e-01dd0998d083.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\23754e67-f9e6-46f0-ac6e-01dd0998d083.tmp",
+                        "Espacio": 1999788,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "25aa7544-0cd4-4b58-bd4e-9586fb881afa.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "25aa7544-0cd4-4b58-bd4e-9586fb881afa.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\25aa7544-0cd4-4b58-bd4e-9586fb881afa.tmp",
+                        "Espacio": 7286004,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "29122e2c-eeb9-48e9-8ab0-58d760bcf9ba.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "29122e2c-eeb9-48e9-8ab0-58d760bcf9ba.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\29122e2c-eeb9-48e9-8ab0-58d760bcf9ba.tmp",
+                        "Espacio": 154456,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "340174a8-8bf5-4b5f-ad7f-3130dbfe0a86.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "340174a8-8bf5-4b5f-ad7f-3130dbfe0a86.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\340174a8-8bf5-4b5f-ad7f-3130dbfe0a86.tmp",
+                        "Espacio": 92040,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "39cb5958-f75a-492e-836f-86d5f212030b.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "39cb5958-f75a-492e-836f-86d5f212030b.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\39cb5958-f75a-492e-836f-86d5f212030b.tmp",
+                        "Espacio": 1272790,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "47a46b30-098a-4927-b0be-41a93873d4ef.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "47a46b30-098a-4927-b0be-41a93873d4ef.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\47a46b30-098a-4927-b0be-41a93873d4ef.tmp",
+                        "Espacio": 226934,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "517bd28c-bfa6-4bfe-98d2-050764346331.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "517bd28c-bfa6-4bfe-98d2-050764346331.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\517bd28c-bfa6-4bfe-98d2-050764346331.tmp",
+                        "Espacio": 4048540,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "526813c2-6ccf-41a6-a07c-537beec05312.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "526813c2-6ccf-41a6-a07c-537beec05312.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\526813c2-6ccf-41a6-a07c-537beec05312.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "54192ff2-8294-459d-b29e-a798cdd28ab2.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "54192ff2-8294-459d-b29e-a798cdd28ab2.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\54192ff2-8294-459d-b29e-a798cdd28ab2.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "54f492f6-53b1-470c-afb9-0a3331189cb9.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "54f492f6-53b1-470c-afb9-0a3331189cb9.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\54f492f6-53b1-470c-afb9-0a3331189cb9.tmp",
+                        "Espacio": 1949356,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "5f9d6606-4c02-4204-838d-3216116057b3.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "5f9d6606-4c02-4204-838d-3216116057b3.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\5f9d6606-4c02-4204-838d-3216116057b3.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "6735fb0b-efdc-4a8e-a750-7e6b3d55a202.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "6735fb0b-efdc-4a8e-a750-7e6b3d55a202.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\6735fb0b-efdc-4a8e-a750-7e6b3d55a202.tmp",
+                        "Espacio": 31279,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "68af8745-329a-4b42-b780-c55cde0b819e.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "68af8745-329a-4b42-b780-c55cde0b819e.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\68af8745-329a-4b42-b780-c55cde0b819e.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "7010838f-75a6-4574-b26c-0fdf375d0f1f.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "7010838f-75a6-4574-b26c-0fdf375d0f1f.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\7010838f-75a6-4574-b26c-0fdf375d0f1f.tmp",
+                        "Espacio": 12953,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "803ff3df-debd-4420-8e40-434e58c0aba0.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "803ff3df-debd-4420-8e40-434e58c0aba0.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\803ff3df-debd-4420-8e40-434e58c0aba0.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "8166d511-b2b4-40c6-8237-d64e17fa3544.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "8166d511-b2b4-40c6-8237-d64e17fa3544.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\8166d511-b2b4-40c6-8237-d64e17fa3544.tmp",
+                        "Espacio": 75527,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "8ed6feab-c6f6-4ecf-a979-707a81796f19.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "8ed6feab-c6f6-4ecf-a979-707a81796f19.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\8ed6feab-c6f6-4ecf-a979-707a81796f19.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "bbfff8f0-2e1c-4963-8f25-6c1bccd2a72b.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "bbfff8f0-2e1c-4963-8f25-6c1bccd2a72b.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\bbfff8f0-2e1c-4963-8f25-6c1bccd2a72b.tmp",
+                        "Espacio": 5121895,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "BYF4377.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "BYF4377.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF4377.tmp",
+                        "Espacio": 4096,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "BYF4378.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "BYF4378.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF4378.tmp",
+                        "Espacio": 274432,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "BYF4379.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "BYF4379.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF4379.tmp",
+                        "Espacio": 15634432,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "BYF438A.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "BYF438A.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF438A.tmp",
+                        "Espacio": 2031616,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "BYF438B.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "BYF438B.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF438B.tmp",
+                        "Espacio": 4096,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "BYF438C.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "BYF438C.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF438C.tmp",
+                        "Espacio": 28672,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "BYF438D.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "BYF438D.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF438D.tmp",
+                        "Espacio": 28672,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "c545914b-a9ff-45df-a97a-e8eece5ad761.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "c545914b-a9ff-45df-a97a-e8eece5ad761.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\c545914b-a9ff-45df-a97a-e8eece5ad761.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "ca97811b-3ba3-4234-b5df-3738a197387f.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "ca97811b-3ba3-4234-b5df-3738a197387f.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\ca97811b-3ba3-4234-b5df-3738a197387f.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "d1c669cb-0644-40fb-92bd-170137bd87af.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "d1c669cb-0644-40fb-92bd-170137bd87af.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\d1c669cb-0644-40fb-92bd-170137bd87af.tmp",
+                        "Espacio": 121649,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "d88754e1-aaff-4ecd-a727-3255ce8aba4c.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "d88754e1-aaff-4ecd-a727-3255ce8aba4c.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\d88754e1-aaff-4ecd-a727-3255ce8aba4c.tmp",
+                        "Espacio": 340371,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "e0d631d7-9077-48f4-bcd5-1cdce42c348a.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "e0d631d7-9077-48f4-bcd5-1cdce42c348a.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\e0d631d7-9077-48f4-bcd5-1cdce42c348a.tmp",
+                        "Espacio": 324871,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "eed51d75-7c9f-4705-871c-f6fe3b17c36b.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "eed51d75-7c9f-4705-871c-f6fe3b17c36b.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\eed51d75-7c9f-4705-871c-f6fe3b17c36b.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "f34aa2fb-5180-43f5-8643-b1f478858581.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "f34aa2fb-5180-43f5-8643-b1f478858581.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\f34aa2fb-5180-43f5-8643-b1f478858581.tmp",
+                        "Espacio": 607194,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "f3acf145-bc43-4f66-8864-e7c604b2f2c5.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "f3acf145-bc43-4f66-8864-e7c604b2f2c5.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\f3acf145-bc43-4f66-8864-e7c604b2f2c5.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "faab4ead691e451eb230afc98a28e0f2.db",
+                        "Extension": ".db",
+                        "Ruta": "faab4ead691e451eb230afc98a28e0f2.db",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\faab4ead691e451eb230afc98a28e0f2.db",
+                        "Espacio": 24576,
+                        "Fecha_modificacion": "2026-12-28",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "ffbdf090-23b0-45bf-bb69-3b55098fcd9f.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "ffbdf090-23b0-45bf-bb69-3b55098fcd9f.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\ffbdf090-23b0-45bf-bb69-3b55098fcd9f.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "mat-debug-18480.log",
+                        "Extension": ".log",
+                        "Ruta": "mat-debug-18480.log",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\mat-debug-18480.log",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "cancellation-bg-159.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-159.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-159.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "cancellation-bg-161.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-161.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-161.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "cancellation-bg-163.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-163.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-163.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "cancellation-bg-165.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-165.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-165.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    },
+                    {
+                        "Nombre": "cancellation-bg-167.tmp",
+                        "Extension": ".tmp",
+                        "Ruta": "python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-167.tmp",
+                        "Ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-167.tmp",
+                        "Espacio": 0,
+                        "Fecha_modificacion": "2026-12-29",
+                        "Antiguedad_dias": 0,
+                        "Clasificacion": "Reciente",
+                        "Prioridad": "Baja",
+                        "Origen": "Temporal"
+                    }
+                ]
+            }
+        },
+        {
+            "fecha": "2026-12-29 11:03:07",
+            "tipo": "limpieza",
+            "resultado": {
+                "eliminados": 5,
+                "fallidos": 41,
+                "detalles": [
+                    {
+                        "nombre": "BYF4379.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF4379.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "25aa7544-0cd4-4b58-bd4e-9586fb881afa.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\25aa7544-0cd4-4b58-bd4e-9586fb881afa.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "bbfff8f0-2e1c-4963-8f25-6c1bccd2a72b.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\bbfff8f0-2e1c-4963-8f25-6c1bccd2a72b.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "517bd28c-bfa6-4bfe-98d2-050764346331.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\517bd28c-bfa6-4bfe-98d2-050764346331.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "BYF438A.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF438A.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "23754e67-f9e6-46f0-ac6e-01dd0998d083.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\23754e67-f9e6-46f0-ac6e-01dd0998d083.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "54f492f6-53b1-470c-afb9-0a3331189cb9.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\54f492f6-53b1-470c-afb9-0a3331189cb9.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "39cb5958-f75a-492e-836f-86d5f212030b.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\39cb5958-f75a-492e-836f-86d5f212030b.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "0b185e50-99d2-404f-8913-2d6f85845567.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\0b185e50-99d2-404f-8913-2d6f85845567.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "f34aa2fb-5180-43f5-8643-b1f478858581.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\f34aa2fb-5180-43f5-8643-b1f478858581.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "ASUSUF-FX505DT-20261227-2011.log",
+                        "ruta_absoluta": "C:\\Windows\\Temp\\ASUSUF-FX505DT-20261227-2011.log",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "d88754e1-aaff-4ecd-a727-3255ce8aba4c.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\d88754e1-aaff-4ecd-a727-3255ce8aba4c.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "e0d631d7-9077-48f4-bcd5-1cdce42c348a.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\e0d631d7-9077-48f4-bcd5-1cdce42c348a.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "BYF4378.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF4378.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "47a46b30-098a-4927-b0be-41a93873d4ef.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\47a46b30-098a-4927-b0be-41a93873d4ef.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "29122e2c-eeb9-48e9-8ab0-58d760bcf9ba.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\29122e2c-eeb9-48e9-8ab0-58d760bcf9ba.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "d1c669cb-0644-40fb-92bd-170137bd87af.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\d1c669cb-0644-40fb-92bd-170137bd87af.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "340174a8-8bf5-4b5f-ad7f-3130dbfe0a86.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\340174a8-8bf5-4b5f-ad7f-3130dbfe0a86.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "8166d511-b2b4-40c6-8237-d64e17fa3544.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\8166d511-b2b4-40c6-8237-d64e17fa3544.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "6735fb0b-efdc-4a8e-a750-7e6b3d55a202.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\6735fb0b-efdc-4a8e-a750-7e6b3d55a202.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "BYF438C.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF438C.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "BYF438D.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF438D.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "1ds_telemetry_public_v2.db",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\1ds_telemetry_public_v2.db",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "faab4ead691e451eb230afc98a28e0f2.db",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\faab4ead691e451eb230afc98a28e0f2.db",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "7010838f-75a6-4574-b26c-0fdf375d0f1f.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\7010838f-75a6-4574-b26c-0fdf375d0f1f.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "0d6dd59e-a6dd-44d9-b4e0-0db4b4786488.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\0d6dd59e-a6dd-44d9-b4e0-0db4b4786488.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "BYF4377.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF4377.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "BYF438B.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\BYF438B.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "04a1562b-feb2-48ec-9d1a-f6e7fbe0888b.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\04a1562b-feb2-48ec-9d1a-f6e7fbe0888b.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "526813c2-6ccf-41a6-a07c-537beec05312.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\526813c2-6ccf-41a6-a07c-537beec05312.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "54192ff2-8294-459d-b29e-a798cdd28ab2.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\54192ff2-8294-459d-b29e-a798cdd28ab2.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "5f9d6606-4c02-4204-838d-3216116057b3.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\5f9d6606-4c02-4204-838d-3216116057b3.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "68af8745-329a-4b42-b780-c55cde0b819e.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\68af8745-329a-4b42-b780-c55cde0b819e.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "803ff3df-debd-4420-8e40-434e58c0aba0.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\803ff3df-debd-4420-8e40-434e58c0aba0.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "8ed6feab-c6f6-4ecf-a979-707a81796f19.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\8ed6feab-c6f6-4ecf-a979-707a81796f19.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "c545914b-a9ff-45df-a97a-e8eece5ad761.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\c545914b-a9ff-45df-a97a-e8eece5ad761.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "ca97811b-3ba3-4234-b5df-3738a197387f.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\ca97811b-3ba3-4234-b5df-3738a197387f.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "eed51d75-7c9f-4705-871c-f6fe3b17c36b.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\eed51d75-7c9f-4705-871c-f6fe3b17c36b.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "f3acf145-bc43-4f66-8864-e7c604b2f2c5.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\f3acf145-bc43-4f66-8864-e7c604b2f2c5.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "ffbdf090-23b0-45bf-bb69-3b55098fcd9f.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\ffbdf090-23b0-45bf-bb69-3b55098fcd9f.tmp",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "mat-debug-18480.log",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\mat-debug-18480.log",
+                        "estado": "Sin permisos"
+                    },
+                    {
+                        "nombre": "cancellation-bg-159.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-159.tmp",
+                        "estado": "Eliminado"
+                    },
+                    {
+                        "nombre": "cancellation-bg-161.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-161.tmp",
+                        "estado": "Eliminado"
+                    },
+                    {
+                        "nombre": "cancellation-bg-163.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-163.tmp",
+                        "estado": "Eliminado"
+                    },
+                    {
+                        "nombre": "cancellation-bg-165.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-165.tmp",
+                        "estado": "Eliminado"
+                    },
+                    {
+                        "nombre": "cancellation-bg-167.tmp",
+                        "ruta_absoluta": "C:\\Users\\subju\\AppData\\Local\\Temp\\python-languageserver-cancellation\\154f22fdf12e1667347b81228f3557b20fb0e9fad6\\cancellation-bg-167.tmp",
+                        "estado": "Eliminado"
+                    }
+                ]
+            }
+        }
+    ]
+}
